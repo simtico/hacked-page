@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تم اختراق الموقع | Azrael Stingware</title>
+    <style>
+        /* أنماط CSS العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: #000000;
+            color: #00ff00;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* تأثير المطر الرقمي (Matrix) */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        /* رسالة الاختراق */
+        .hack-message {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 40px;
+            max-width: 800px;
+            animation: blink 0.8s infinite;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+            z-index: 2;
+        }
+        
+        @keyframes blink {
+            0%, 100% { border-color: #ff0000; box-shadow: 0 0 25px rgba(255, 0, 0, 0.7); }
+            50% { border-color: #990000; box-shadow: 0 0 15px rgba(153, 0, 0, 0.4); }
+        }
+        
+        .hack-message h1 {
+            color: #ff0000;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+        }
+        
+        .hack-message p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        /* الشعار */
+        .logo {
+            width: 220px;
+            height: 220px;
+            margin-bottom: 40px;
+            filter: drop-shadow(0 0 20px #00ff00) drop-shadow(0 0 35px #00ff00);
+            animation: pulse 2s infinite, rotate 10s linear infinite;
+            z-index: 2;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* النصوص الديناميكية */
+        .dynamic-text {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        
+        .dynamic-text span {
+            animation: fadeInOut 2s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+            to { text-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41, 0 0 60px #00ff41; }
+        }
+        
+        /* عناصر التحكم بالموسيقى */
+        .music-controls {
+            background: rgba(0, 30, 0, 0.7);
+            border: 1px solid #00ff00;
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 550px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 2;
+        }
+        
+        .music-controls:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(0, 255, 0, 0.2);
+            border-radius: 6px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #00ff00;
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+        
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #00cc00;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .btn {
+            background: rgba(0, 50, 0, 0.7);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            background: rgba(0, 100, 0, 0.7);
+            box-shadow: 0 0 15px #00ff00;
+            transform: scale(1.05);
+        }
+        
+        /* تأثيرات النصوص */
+        .hacking-text {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hacking-text::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 100%;
+            background: #00ff00;
+            animation: blink 0.7s infinite;
+        }
+        
+        /* تصميم متجاوب للهواتف */
+        @media (max-width: 768px) {
+            .hack-message h1 {
+                font-size: 2rem;
+            }
+            
+            .hack-message p {
+                font-size: 1.1rem;
+            }
+            
+            .logo {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .dynamic-text {
+                font-size: 2rem;
+            }
+            
+            .music-controls {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .threat-message {
+                padding: 20px;
+            }
+            
+            .countdown {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* رسالة التهديد */
+        .threat-message {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #ff5500;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            max-width: 800px;
+            box-shadow: 0 0 20px rgba(255, 85, 0, 0.7);
+            z-index: 2;
+        }
+        
+        .threat-message h2 {
+            color: #ff5500;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 85, 0, 0.7);
+            font-size: 2rem;
+        }
+        
+        .threat-message p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* العد التنازلي */
+        .countdown {
+            font-size: 1.8rem;
+            color: #ff0000;
+            margin-top: 25px;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+            font-weight: bold;
+        }
+        
+        /* تأثير الكتابة على النصوص */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #00ff00;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00ff00; }
+        }
+        
+        /* رسالة تظهر عند التمرير */
+        .scroll-message {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #00ff00;
+            font-size: 1rem;
+            animation: fadeInOut 2s infinite;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <!-- تأثير المطر الرقمي في الخلفية -->
+    <canvas class="matrix-bg" id="matrix"></canvas>
+    
+    <!-- رسالة الاختراق -->
+    <div class="hack-message">
+        <h1>⚠️ تم اختراق الموقع ⚠️</h1>
+        <p class="typewriter">تم اختراق هذا الموقع بالكامل بواسطة <strong>Azrael Stingware</strong></p>
+        <p>جميع البيانات والملفات الآن تحت سيطرتنا</p>
+    </div>
+    
+    <!-- الشعار -->
+    <img src="logo.png" alt="شعار Azrael Stingware" class="logo">
+    
+    <!-- النص الديناميكي -->
+    <div class="dynamic-text hacking-text">
+        <span id="changing-text">Azrael Stingware</span>
+    </div>
+    
+    <!-- مشغل الموسيقى -->
+    <div class="music-controls">
+        <div class="time-display">
+            <span id="current-time">0:00</span>
+            <span id="total-time">0:00</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="controls">
+            <button class="btn" id="play-btn">▶ تشغيل</button>
+            <button class="btn" id="pause-btn">⏸ إيقاف</button>
+            <button class="btn" id="mute-btn">🔇 كتم</button>
+        </div>
+    </div>
+    
+    <!-- رسالة التهديد -->
+    <div class="threat-message">
+        <h2>تحذير عاجل!</h2>
+        <p>لقد تم اختراق نظام هذا الموقع بالكامل وجميع البيانات أصبحت في حوزتنا.</p>
+        <p>يشمل ذلك معلومات المستخدمين، قواعد البيانات، والملفات السرية.</p>
+        <p>لن تستطيع إدارة الموقع استعادة الوصول إلا بعد دفع الفدية المطلوبة.</p>
+        <p>سيتم حذف جميع البيانات بشكل نهائي خلال:</p>
+        <div class="countdown" id="countdown">47:59:59</div>
+    </div>
+    
+    <!-- رسالة التمرير -->
+    <div class="scroll-message">⮟ قم بالتمرير لأسفل ⮟</div>
+    
+    <!-- عنصر الصوت المخفي -->
+    <audio id="audio-player" src="hack-sound.mp3"></audio>
+    
+    <script>
+        // عناصر DOM
+        const audioPlayer = document.getElementById('audio-player');
+        const playBtn = document.getElementById('play-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const muteBtn = document.getElementById('mute-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentTimeEl = document.getElementById('current-time');
+        const totalTimeEl = document.getElementById('total-time');
+        const changingText = document.getElementById('changing-text');
+        const countdownEl = document.getElementById('countdown');
+        const matrixCanvas = document.getElementById('matrix');
+        const ctx = matrixCanvas.getContext('2d');
+        
+        // تأكد من أن canvas يحجم بشكل صحيح
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+        
+        // تأثير Matrix
+        let matrixChars = "01azraelstingwareAZRAEL1010101010";
+        matrixChars = matrixChars.split("");
+        const font_size = 12;
+        const columns = matrixCanvas.width / font_size;
+        const drops = [];
+        
+        for(let x = 0; x < columns; x++)
+            drops[x] = 1; 
+        
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+            ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+            
+            ctx.fillStyle = "#00ff00";
+            ctx.font = font_size + "px arial";
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                ctx.fillText(text, i * font_size, drops[i] * font_size);
+                
+                if(drops[i] * font_size > matrixCanvas.height && Math.random() > 0.975)
+                    drops[i] = 0;
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 35);
+        
+        // النصوص المتغيرة
+        const texts = [
+            "Azrael Stingware",
+            "System Access Granted",
+            "Security Override",
+            "Data Extraction Complete",
+            "Firewall Bypassed",
+            "Encryption Cracked",
+            "Admin Privileges Obtained",
+            "Data Exfiltration In Progress",
+            "All Your Base Are Belong To Us"
+        ];
+        
+        // تهيئة الموسيقى
+        let isPlaying = false;
+        let isMuted = false;
+        
+        // تحديث شريط التقدم
+        audioPlayer.addEventListener('timeupdate', function() {
+            const currentTime = audioPlayer.currentTime;
+            const duration = audioPlayer.duration;
+            
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                
+                // تحديث الوقت
+                currentTimeEl.textContent = formatTime(currentTime);
+                totalTimeEl.textContent = formatTime(duration);
+            }
+        });
+        
+        // تنسيق الوقت
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // أزرار التحكم
+        playBtn.addEventListener('click', function() {
+            audioPlayer.play();
+            isPlaying = true;
+            playBtn.textContent = "▶ تشغيل";
+        });
+        
+        pauseBtn.addEventListener('click', function() {
+            audioPlayer.pause();
+            isPlaying = false;
+            playBtn.textContent = "▶ استئناف";
+        });
+        
+        muteBtn.addEventListener('click', function() {
+            isMuted = !isMuted;
+            audioPlayer.muted = isMuted;
+            muteBtn.textContent = isMuted ? "🔊 إلغاء الكتم" : "🔇 كتم";
+        });
+        
+        // تغيير النصوص كل ثانيتين
+        let textIndex = 0;
+        
+        function changeText() {
+            changingText.style.opacity = 0;
+            
+            setTimeout(() => {
+                textIndex = (textIndex + 1) % texts.length;
+                changingText.textContent = texts[textIndex];
+                changingText.style.opacity = 1;
+            }, 500);
+        }
+        
+        // بدء تغيير النصوص
+        setInterval(changeText, 2000);
+        
+        // تهيئة الوقت الإجمالي عند تحميل الصفحة
+        audioPlayer.addEventListener('loadedmetadata', function() {
+            totalTimeEl.textContent = formatTime(audioPlayer.duration);
+        });
+        
+        // العد التنازلي (48 ساعة)
+        let countdownTime = 48 * 60 * 60; // 48 ساعة بالثواني
+        
+        function updateCountdown() {
+            const hours = Math.floor(countdownTime / 3600);
+            const minutes = Math.floor((countdownTime % 3600) / 60);
+            const seconds = countdownTime % 60;
+            
+            countdownEl.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (countdownTime > 0) {
+                countdownTime--;
+            } else {
+                clearInterval(countdownInterval);
+                countdownEl.textContent = "انتهى الوقت!";
+                countdownEl.style.animation = "blink 0.5s infinite";
+            }
+        }
+        
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // إعادة حجم canvas عند تغيير حجم النافذة
+        window.addEventListener('resize', function() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+        });
+        
+        // إخفاء رسالة التمرير بعد التمرير
+        window.addEventListener('scroll', function() {
+            const scrollMessage = document.querySelector('.scroll-message');
+            if (window.scrollY > 100) {
+                scrollMessage.style.opacity = 0;
+            } else {
+                scrollMessage.style.opacity = 1;
+            }
+        });
+        
+        // بدء تشغيل الصوت تلقائياً بعد تحميل الصفحة
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                audioPlayer.play();
+                isPlaying = true;
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
